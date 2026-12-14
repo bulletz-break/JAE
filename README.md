@@ -3,9 +3,8 @@
 ## 1. Árvore de Namespaces e Módulos
 ```text
 Controller
-├── Input
-│   ├── Manager
-│   └── Buttons
+├── Manager
+└── Buttons
 Network
 ├── Manager
 ├── Packet
