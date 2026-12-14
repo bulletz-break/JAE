@@ -12,6 +12,9 @@
 #include <cstdint>
 
 namespace Diagnostics {
+    /// @brief Tipo utilizado pelos enums de códigos de diagnóstico
+    using DiagnosticCodeType = std::uint8_t;
+
     /// @brief Nível de severidade do diagnóstico
     enum class Severity : std::uint8_t {
         Info = 0,
@@ -67,6 +70,6 @@ namespace Diagnostics {
         Severity severity;
 
         /// @brief Código do diagnóstico
-        std::uint8_t code;
+        DiagnosticCodeType code;
     };
 } // namespace Diagnostics

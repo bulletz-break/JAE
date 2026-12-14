@@ -105,7 +105,7 @@ namespace Diagnostics {
             };
 
             /// @brief Códigos de diagnóstico
-            enum class DiagnosticCode : std::uint8_t  {
+            enum class DiagnosticCode : DiagnosticCodeType  {
                 Initialized = 0
             };
 

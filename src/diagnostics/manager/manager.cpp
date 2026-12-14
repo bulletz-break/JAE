@@ -64,8 +64,18 @@ namespace Diagnostics {
         for (ReportCountType i = 0; i < activeReports_; ++i) {
             auto& entry = reports_[i];
 
-            entry.requiredSinks &= activeSinks_;
-            entry.pendingSinks &= activeSinks_;
+            entry.requiredSinks = activeSinks_;
+            entry.pendingSinks = activeSinks_;
+            entry.sequence = ++nextSequence_;
         }
+    }
+
+    void Manager::reportEx(Severity severity, DiagnosticCode code) {
+        report({
+            0,
+            Component::Diagnostics,
+            severity,
+            static_cast<DiagnosticCodeType>(code)
+        });
     }
 } // namespace Diagnostics
