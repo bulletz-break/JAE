@@ -5,20 +5,27 @@
 Controller
 ├── Manager
 └── Buttons
+    └── Manager
 Network
 ├── Manager
 ├── Packet
 ├── Client
+    └── Manager
 └── Gateway
+    └── Manager
 Diagnostics
 ├── Manager
 ├── SerialSink
+    └── Manager
 └── LedSink
+    └── Manager
 HID
 ├── Manager
 ├── ReportDescriptor
 ├── USB
+    └── Manager
 └── BLE
+    └── Manager
 Power
 └── Manager
 Storage
@@ -27,7 +34,9 @@ Storage
 Maintenance
 ├── Manager
 ├── WebServer
-└── Ota
+    └── Manager
+└── OTA
+    └── Manager
 ```
 
 ## 2. Pinout de Referência
