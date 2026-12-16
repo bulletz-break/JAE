@@ -15,6 +15,7 @@ Network
     └── Manager
 Diagnostics
 ├── Manager
+├── Reporter
 ├── SerialSink
     └── Manager
 └── LedSink
