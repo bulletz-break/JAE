@@ -8,8 +8,6 @@
  */
 #pragma once
 
-
-
 #include <cstdint>
 #include <optional>
 #include <array>
@@ -59,7 +57,7 @@ namespace Diagnostics {
             void resolve(const Report& report);
 
             /**
-             * @brief Retorna o diagnóstico mais antigo na fila que ainda não foi exibido pelo sink
+             * @brief Retorna o diagnóstico atual da fila, caso ainda esteja pendente para o Sink
              * 
              * @param sink Sink solicitante
              * 
@@ -81,6 +79,13 @@ namespace Diagnostics {
              * @param sinks Sinks que devem exibir os diagnósticos
              */
             void setActiveSinks(SinkType sinks);
+
+            /**
+             * @brief Gera e retorna o InstanceID para o reporter
+             * 
+             * @return O InstanceID a ser utilizado pelo reporter solicitante
+             */
+            std::uint8_t getNextInstanceId();
 
         private:
             /// @brief Tipo para o contador e limite de diagnósticos simultâneos
@@ -116,7 +121,7 @@ namespace Diagnostics {
             std::array<ReportEntry, kMaxActiveReports> reports_{};
 
             /// @brief Contagem de Reporters instanciados
-            std::uint8_t nextInstanceId_{1};
+            std::uint8_t nextInstanceId_{0};
 
             /// @brief Contagem de diagnósticos ativos
             ReportCountType activeReports_{0};
